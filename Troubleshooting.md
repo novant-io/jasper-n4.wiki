@@ -36,7 +36,7 @@ Initial indexing, where Jasper scans the entire component tree to index all the 
 
 When a `/values` request is received, Jasper will issue a `lease` for all points under the given source specified by `source_id`. The default lease time for Jasper is `2min`. Given Jasper's poll-based design, the intent is that clients reading continuous live data will request data on a fixed interval less than `2min` (such as `30sec` or `1min`) to keep the desired points indefinitely subscribed.  
 
-If a Niagara instance is near capacity and/or not designed to keep the desired points subscribed this may affect overall Niagara performance. In this case, the Jasper client should be tuned to reduce point requests and/or frequency to smooth out the load on Niagara.  
+If a Niagara instance is near capacity and/or not designed to keep the desired points subscribed, then this may affect overall Niagara performance. In this case, the Jasper client should be tuned to reduce point requests and/or frequency to smooth out the load on Niagara.  
 
 Remember that there is a delay during Niagara subscription, where the underlying fieldbus network is put into subscription, and live data may not be viable on the initial request. Clients may need to issue multiple requests to actual live data.  These requests should occur within the lease window to ensure the points remain subscribed.  Once data is retrieved, the next request should be spaced out to substantially allow the station to unsubscribe and reclaim resources before additional requests are made.
 
