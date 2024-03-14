@@ -38,7 +38,7 @@ When a `/values` request is received, Jasper will issue a `lease` for all points
 
 If a Niagara instance is near capacity and/or not designed to keep the desired points subscribed, then this may affect overall Niagara performance. In this case, the Jasper client should be tuned to reduce point requests and/or frequency to smooth out the load on Niagara.  
 
-Remember that there is a delay during Niagara subscription, where the underlying fieldbus network is put into subscription, and live data may not be available on the initial request. Clients may need to issue multiple requests to actual live data.  These requests should occur within the lease window to ensure the points remain subscribed.  Once data is retrieved, the next request should be spaced out to substantially allow the station to unsubscribe and reclaim resources before additional requests are made.
+Remember that there is a delay during Niagara subscription, where the underlying fieldbus network is put into subscription, and live data may not be available on the initial request. Clients may need to issue multiple requests before reading actual data.  These requests should occur within the lease window to ensure the points remain subscribed.  Once data is retrieved, the next request should be spaced out to substantially allow the station to unsubscribe and reclaim resources before additional requests are made.
 
 **3. WebService Requests**
 
