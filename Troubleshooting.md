@@ -24,6 +24,25 @@ FINE [12:02:28 14-Mar-24 BOT][jasper] Total BComponents searched in station: 416
 INFO [12:02:28 14-Mar-24 BOT][jasper] JasperReindexJob complete [16 ms, 9 sources, 33 points]
 ```
 
-## High station CPU load
+## Niagara CPU load considerations
 
-xxx
+There are 3 primary ways Jasper can affect the load on a Niagara instance:
+
+**1. Rebuild Index**
+
+Initial indexing, where Jasper scans the entire component tree to index all the sources and points. Typically, you will see a CPU spike here. But this generally should not take more than a few minutes at the most. Once indexed, there is no need to re-index unless changes are made to the station.  After indexing, if there are no requests being serviced, there should be no additional CPU load above baseline.
+
+**2. Point Subscriptions**
+
+When a `/values` request is received, Jasper will issue a `lease` for all points under the given source specified by `source_id`. The default lease time for Jasper is `2min`. Given Jasper's poll-based design, the intent is that clients reading continuous live data will request data on a fixed interval less than `2min` (such as `30sec` or `1min`) to keep the desired points indefinitely subscribed.  
+
+If a Niagara instance is near capacity and/or not designed to keep the desired points subscribed this may affect overall Niagara performance. In this case, the Jasper client should be tuned to reduce point requests and/or frequency to smooth out the load on Niagara.  
+
+Remember that there is a delay during Niagara subscription, where the underlying fieldbus network is put into subscription, and live data may not be viable on the initial request. Clients may need to issue multiple requests to actual live data.  These requests should occur within the lease window to ensure the points remain subscribed.  Once data is retrieved, the next request should be spaced out to substantially allow the station to unsubscribe and reclaim resources before additional requests are made.
+
+**3. WebService Requests**
+
+Jasper clients issue standard HTTP requests to the `JasperServlet`, and relative considerations should apply. If clients request too much data and/or too frequently, this can affect overall Niagara performance.  Generally, these issues are closely tied to point #2.
+
+
+
