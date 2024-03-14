@@ -1,5 +1,3 @@
-# Feature Roadmap
-
 Capture potential features here, but there is no guarantee they will be implemented (or when).
 
 - [ ] **Check if a point has been moved**  
