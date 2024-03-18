@@ -8,9 +8,22 @@ Some solutions here require enabling additional logging for `JasperService`.  To
 
 To return logging to the default level, follow these steps again and click the `DEFAULT` checkbox for `jasper`.
 
-## Points not found
 
-If you are not seeing sources or points on the client side of a Jasper API request, you can enable logging to see if the station points are being discovered and/or being ignored:
+## Missing points
+
+If you do not see sources or points on the client side of a Jasper API request that should be there:
+
+**1. Rebuild Index**
+
+The most common cause for missing points is an outdated index. Rebuild the Jasper index by right-clicking on the `JasperService` and invoking the `Rebuild index` action.
+
+**2. Check Roles permissions**
+
+If points are still missing, check that your user has sufficient permissions.  In particular, if using the `admin` role, verify there is a checkmark next to the "admin" label.  Your user must have at least read-only permissions for the desired points.
+
+**3. Enable additional logging**
+
+If points are still missing, enable logging to see if the station points are being discovered and/or being ignored:
 
   1. Enable additional logging (see above)
   2. Invoke the **Rebuild Index** action on `JasperService` 
@@ -23,6 +36,7 @@ FINE [12:02:28 14-Mar-24 BOT][jasper] Source not found for point: expiry [slot:/
 FINE [12:02:28 14-Mar-24 BOT][jasper] Total BComponents searched in station: 416
 INFO [12:02:28 14-Mar-24 BOT][jasper] JasperReindexJob complete [16 ms, 9 sources, 33 points]
 ```
+
 
 ## Niagara CPU load considerations
 
