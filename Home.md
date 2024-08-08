@@ -1,13 +1,16 @@
 Welcome to the Jasper N4 wiki!
 
-**[[Installation|Installation]]**  
+**[[1. Installation]]**  
 Step-by-step instructions for getting Jasper setup on your Niagara instance.
 
-**[[API Documentation|API Documentation]]**  
+**[[2. API Documentation]]**  
 Documentation on how to connect to Niagara using the Jasper API.
 
-**[[General Info|General Info]]**  
+**[[3. General Info]]**  
 Learn more about how Jasper is implemented on Niagara.
 
-**[[Troubleshooting| Troubleshooting]]**  
+**[[4. Roadmap]]**  
+Potential features on development roadmap.
+
+**[[5. Troubleshooting]]**  
 Common problems and solutions you might run into using Jasper on Niagara.
