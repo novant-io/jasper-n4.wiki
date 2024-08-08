@@ -8,16 +8,22 @@ Jasper uses [HTTP Basic Authentication](https://en.wikipedia.org/wiki/Basic_acce
 
 Each request that includes an HTTP `Authorization` header will create a new user session inside the Niagara web server (and associated audit log record).  To avoid this for repeated requests, you can capture the session cookie returned by the initial login, and use this instead of passing the credentials:
 
-  req1 := makeRequest
-  req1.setBasicAuth(username, password)
-  res1 := req1.send
-  session := res1.cookie.find |c| { c.name == "JSESSIONID" }
+    // pseudocode to create session
+    req := WebReq("https://192.168.1.15:443/v1/about")
+    req.setBasicAuth(username, password)
+    res := req1.send
+    session := res.cookie.find |c| { c.name == "JSESSIONID" }
 
-## Supported Points
+    // pseudocode to reuse session
+    req = WebReq("https://192.168.1.15:443/v1/about")
+    req.addCookie(session)
+    res = req1.send
+
+## Supported Endpoints
 
 Jasper-N4 supports all standard endpoints in the [Jasper specification](https://github.com/novant-io/jasper/blob/master/jasper-spec-protocol.md):
 
-    /jasper/v1/about  - Get information about this system
+    /jasper/v1/about   - Get information about this system
     /jasper/v1/sources - Get point sources from this system
     /jasper/v1/points  - Get point information for a source
     /jasper/v1/values  - Get current value data from points
