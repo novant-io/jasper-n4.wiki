@@ -14,3 +14,6 @@ Potential features on development roadmap.
 
 **[[5. Troubleshooting]]**  
 Common problems and solutions you might run into using Jasper on Niagara.
+
+**[[6. Building Jasper]]**  
+Documentation on building Jasper module for local testing.
